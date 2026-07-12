@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión | ConectarHR</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: #f5f7fa;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* HEADER */
+        header {
+            background: white;
+            padding: 20px 50px;
+            border-bottom: 4px solid #ff7a00;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        .logo a { text-decoration: none; }
+        .logo-azul { color: #0056b3; }
+        .logo-naranja { color: #ff7a00; }
+
+        nav a {
+            text-decoration: none;
+            color: #0056b3;
+            font-weight: bold;
+            margin-left: 25px;
+        }
+
+        nav a:hover { color: #ff7a00; }
+
+        /* MAIN */
+        main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 20px;
+        }
+
+        /* CARD */
+        .card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,.08);
+            overflow: hidden;
+            width: 100%;
+            max-width: 440px;
+        }
+
+        .card-top {
+            background: linear-gradient(135deg, #0056b3 0%, #003d80 100%);
+            padding: 36px 36px 32px;
+            text-align: center;
+            position: relative;
+        }
+
+        .card-top::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: #ff7a00;
+        }
+
+        .card-top .icon-wrap {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: rgba(255,255,255,.15);
+            border: 2px solid rgba(255,255,255,.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+        }
+
+        .card-top .icon-wrap svg {
+            width: 28px;
+            height: 28px;
+            stroke: white;
+            stroke-width: 2;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .card-top h1 {
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 6px;
+        }
+
+        .card-top p {
+            color: rgba(255,255,255,.75);
+            font-size: 0.9rem;
+        }
+
+        .card-body {
+            padding: 32px 36px 36px;
+        }
+
+        /* ERRORES */
+        .errores {
+            background: #fff0f0;
+            border-left: 4px solid #e03b2e;
+            border-radius: 0 8px 8px 0;
+            padding: 12px 16px;
+            margin-bottom: 22px;
+            font-size: 0.88rem;
+            color: #c0392b;
+        }
+
+        /* FORM */
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            font-size: 0.85rem;
+            font-weight: bold;
+            color: #333;
+        }
+
+        /* Estilos para los inputs generados por Django */
+        .form-group input {
+            padding: 12px 16px;
+            border: 1.5px solid #dde3ec;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            color: #333;
+            background: #fafbfd;
+            transition: border-color .2s, box-shadow .2s;
+            outline: none;
+            font-family: 'Segoe UI', sans-serif;
+            width: 100%;
+        }
+
+        .form-group input:focus {
+            border-color: #0056b3;
+            box-shadow: 0 0 0 3px rgba(0,86,179,.1);
+            background: white;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 14px;
+            background: #0056b3;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            font-family: 'Segoe UI', sans-serif;
+            cursor: pointer;
+            transition: background .2s, transform .1s;
+            margin-top: 8px;
+        }
+
+        .btn-submit:hover { background: #004499; }
+        .btn-submit:active { transform: scale(0.98); }
+
+        .divider {
+            height: 1px;
+            background: #eef0f5;
+            margin: 24px 0;
+        }
+
+        .footer-card {
+            text-align: center;
+            font-size: 0.88rem;
+            color: #888;
+        }
+
+        .footer-card a {
+            color: #0056b3;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .footer-card a:hover { color: #ff7a00; }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            background: white;
+            padding: 25px;
+            border-top: 3px solid #ff7a00;
+            color: #555;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            header { padding: 20px; }
+            .card-body { padding: 24px 24px 28px; }
+            .card-top { padding: 28px 24px 24px; }
+        }
+
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <a href="/">
+            <span class="logo-azul">Conectar</span><span class="logo-naranja">HR</span>
+        </a>
+    </div>
+    <nav>
+        <a href="{% url 'sobre_nosotros' %}">Sobre Nosotros</a>
+        <a href="{% url 'contacto' %}">Contacto</a>
+    </nav>
+</header>
+
+<main>
+    <div class="card">
+
+        <div class="card-top">
+            <div class="icon-wrap">
+                <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </div>
+            <h1>Bienvenido de nuevo</h1>
+            <p>Ingresá a tu cuenta de ConectarHR</p>
+        </div>
+
+        <div class="card-body">
+
+            <form method="POST">
+                {% csrf_token %}
+
+                {% if form.errors %}
+                <div class="errores">
+                    Usuario o Contraseña incorrecta. Intentá de nuevo.
+                </div>
+                {% endif %}
+
+                <div class="form-group">
+                    <label for="{{ form.username.id_for_label }}">Usuario</label>
+                    {{ form.username }}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.password.id_for_label }}">Contraseña</label>
+                    {{ form.password }}
+                </div>
+
+                <button type="submit" class="btn-submit">Iniciar Sesión</button>
+
+            </form>
+
+            <div class="divider"></div>
+
+            <div class="footer-card">
+                ¿No tenés cuenta? <a href="{% url 'registro' %}">Registrarse</a>
+            </div>
+
+        </div>
+    </div>
+</main>
+
+<footer>
+    © 2026 ConectarHR - Plataforma de búsqueda laboral
+</footer>
+
+</body>
+</html>

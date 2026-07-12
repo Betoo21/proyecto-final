@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Publicar Oferta | ConectarHR</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: #f5f7fa;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: white;
+            padding: 20px 50px;
+            border-bottom: 4px solid #ff7a00;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo { font-size: 2rem; font-weight: bold; }
+        .logo a { text-decoration: none; }
+        .logo-azul { color: #0056b3; }
+        .logo-naranja { color: #ff7a00; }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 0;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #0056b3;
+            font-weight: bold;
+            margin-left: 25px;
+        }
+
+        nav a:hover { color: #ff7a00; }
+
+        nav .saludo {
+            color: #0056b3;
+            font-weight: bold;
+            margin-left: 25px;
+        }
+
+        nav .btn-login {
+            background: #0056b3;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 8px;
+            margin-left: 25px;
+            transition: background .2s;
+        }
+
+        nav .btn-login:hover { background: #004499; color: white; }
+
+        main {
+            flex: 1;
+            width: 90%;
+            max-width: 740px;
+            margin: 50px auto;
+        }
+
+        .breadcrumb {
+            font-size: 14px;
+            color: #888;
+            margin-bottom: 20px;
+        }
+
+        .breadcrumb a {
+            color: #0056b3;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .breadcrumb a:hover { color: #ff7a00; }
+        .breadcrumb span { margin: 0 6px; }
+
+        .page-header { margin-bottom: 28px; }
+
+        .page-header h1 {
+            color: #0056b3;
+            font-size: 2rem;
+            margin-bottom: 6px;
+        }
+
+        .page-header p { color: #888; font-size: 0.95rem; }
+
+        .card-form {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,.08);
+            overflow: hidden;
+        }
+
+        .card-form-header {
+            padding: 22px 32px;
+            border-bottom: 2px solid #f5f7fa;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .card-form-header .icon-wrap {
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            background: #fff0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .card-form-header .icon-wrap svg {
+            width: 24px;
+            height: 24px;
+            stroke: #ff7a00;
+            stroke-width: 2;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .card-form-header h2 { color: #0056b3; font-size: 1.15rem; margin-bottom: 2px; }
+        .card-form-header p { color: #888; font-size: 0.85rem; }
+
+        .card-form-body { padding: 28px 32px 36px; }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 22px;
+        }
+
+        .form-group label { font-size: 0.85rem; font-weight: bold; color: #333; }
+        .form-group label span { color: #ff7a00; margin-left: 2px; }
+
+        .form-group input[type="text"],
+        .form-group input[type="file"],
+        .form-group select,
+        .form-group textarea {
+            padding: 12px 16px;
+            border: 1.5px solid #dde3ec;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            color: #333;
+            background: #fafbfd;
+            transition: border-color .2s, box-shadow .2s;
+            outline: none;
+            font-family: 'Segoe UI', sans-serif;
+            width: 100%;
+            resize: vertical;
+        }
+
+        .form-group input[type="text"]:focus,
+        .form-group input[type="file"]:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #0056b3;
+            box-shadow: 0 0 0 3px rgba(0,86,179,.1);
+            background: white;
+        }
+
+        .form-group select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%230056b3' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 14px center;
+            padding-right: 40px;
+        }
+
+        .form-group input[type="file"] { padding: 10px 14px; cursor: pointer; }
+
+        .form-group textarea { min-height: 120px; line-height: 1.6; }
+        .form-group textarea.grande { min-height: 160px; }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .section-label {
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #0056b3;
+            border-bottom: 2px solid #f0f4ff;
+            padding-bottom: 8px;
+            margin-bottom: 20px;
+            margin-top: 8px;
+        }
+
+        .botones { display: flex; gap: 14px; margin-top: 12px; }
+
+        .btn {
+            flex: 1;
+            display: inline-block;
+            text-decoration: none;
+            padding: 14px 20px;
+            border-radius: 8px;
+            color: white;
+            font-weight: bold;
+            font-size: 1rem;
+            text-align: center;
+            transition: background .2s, transform .1s;
+            border: none;
+            cursor: pointer;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .btn:active { transform: scale(0.98); }
+        .btn-publicar { background: #0056b3; }
+        .btn-publicar:hover { background: #004499; }
+        .btn-cancelar { background: #ff7a00; }
+        .btn-cancelar:hover { background: #e06800; }
+
+        footer {
+            text-align: center;
+            background: white;
+            padding: 25px;
+            border-top: 3px solid #ff7a00;
+            color: #555;
+            font-size: 14px;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 768px) {
+            header { flex-direction: column; gap: 15px; padding: 20px; }
+            nav { flex-wrap: wrap; justify-content: center; }
+            main { margin: 30px auto; }
+            .card-form-body { padding: 24px 20px 28px; }
+            .card-form-header { padding: 18px 20px; }
+            .form-row { grid-template-columns: 1fr; }
+            .botones { flex-direction: column; }
+        }
+
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <a href="/"><span class="logo-azul">Conectar</span><span class="logo-naranja">HR</span></a>
+    </div>
+    <nav>
+        <a href="{% url 'sobre_nosotros' %}">Sobre Nosotros</a>
+        <a href="{% url 'contacto' %}">Contacto</a>
+        {% if user.is_authenticated %}
+            <span class="saludo">Hola, {{ user.username }}</span>
+            <a href="{% url 'logout' %}" class="btn-login">Cerrar sesión</a>
+        {% else %}
+            <a href="{% url 'login' %}" class="btn-login">Login</a>
+        {% endif %}
+    </nav>
+</header>
+
+<main>
+
+    <div class="breadcrumb">
+        <a href="/">Inicio</a>
+        <span>›</span>
+        <a href="{% url 'listar_empleadores' %}">Empleadores</a>
+        <span>›</span>
+        <span>Publicar oferta</span>
+    </div>
+
+    <div class="page-header">
+        <h1>Publicar Oferta</h1>
+        <p>Completá la información para publicar una nueva búsqueda laboral.</p>
+    </div>
+
+    <div class="card-form">
+
+        <div class="card-form-header">
+            <div class="icon-wrap">
+                <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+            </div>
+            <div>
+                <h2>Datos de la oferta</h2>
+                <p>Todos los campos son obligatorios</p>
+            </div>
+        </div>
+
+        <div class="card-form-body">
+
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <p class="section-label">Información del puesto</p>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="id_titulo">Puesto <span>*</span></label>
+                        <input type="text" id="id_titulo" name="titulo" placeholder="Ej: Desarrollador Web" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="id_empresa">Empresa <span>*</span></label>
+                        <input type="text" id="id_empresa" name="empresa" placeholder="Ej: TechCorp S.A." required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="id_zona">Zona <span>*</span></label>
+                        <input type="text" id="id_zona" name="zona" placeholder="Ej: Palermo, Buenos Aires" required>
+                    </div>
+                    
+                </div>
+
+                <div class="form-group">
+                    <label for="id_foto">Foto del puesto</label>
+                    <input type="file" id="id_foto" name="foto" accept="image/*">
+                </div>
+
+                <p class="section-label">Detalle de la búsqueda</p>
+
+                <div class="form-group">
+                    <label for="id_descripcion">Descripción del puesto <span>*</span></label>
+                    <textarea id="id_descripcion" name="descripcion" class="grande" placeholder="Describí las tareas y responsabilidades del puesto..." required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="id_requisitos">Requisitos <span>*</span></label>
+                    <textarea id="id_requisitos" name="requisitos" placeholder="Indicá los requisitos necesarios para el puesto..." required></textarea>
+                </div>
+
+                <div class="botones">
+                    <button type="submit" class="btn btn-publicar">Publicar Oferta</button>
+                    <a href="{% url 'listar_empleadores' %}" class="btn btn-cancelar">Cancelar</a>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</main>
+
+<footer>
+    © 2026 ConectarHR - Plataforma de búsqueda laboral
+</footer>
+
+</body>
+</html>

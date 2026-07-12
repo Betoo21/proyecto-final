@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplicar al Trabajo | ConectarHR</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: #f5f7fa;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* HEADER */
+        header {
+            background: white;
+            padding: 20px 50px;
+            border-bottom: 4px solid #ff7a00;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        .logo-azul { color: #0056b3; }
+        .logo-naranja { color: #ff7a00; }
+
+        nav a {
+            text-decoration: none;
+            color: #0056b3;
+            font-weight: bold;
+            margin-left: 25px;
+        }
+
+        nav a:hover { color: #ff7a00; }
+
+        nav .btn-login {
+            background: #0056b3;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 8px;
+            transition: background .2s;
+        }
+
+        nav .btn-login:hover {
+            background: #004499;
+            color: white;
+        }
+
+        /* LAYOUT */
+        main {
+            flex: 1;
+            width: 90%;
+            max-width: 980px;
+            margin: 40px auto;
+            display: grid;
+            grid-template-columns: 1fr 1.4fr;
+            gap: 28px;
+            align-items: start;
+        }
+
+        /* BREADCRUMB */
+        .breadcrumb-wrap {
+            grid-column: 1 / -1;
+            font-size: 14px;
+            color: #888;
+        }
+
+        .breadcrumb-wrap a {
+            color: #0056b3;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .breadcrumb-wrap a:hover { color: #ff7a00; }
+        .breadcrumb-wrap span { margin: 0 6px; }
+
+        /* CARD EMPLEO */
+        .card-empleo {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,.08);
+            overflow: hidden;
+            position: sticky;
+            top: 100px;
+        }
+
+        .card-empleo-header {
+            background: #0056b3;
+            padding: 24px 24px 20px;
+        }
+
+        .card-empleo-header h1 {
+            color: white;
+            font-size: 1.4rem;
+            margin-bottom: 4px;
+            line-height: 1.3;
+        }
+
+        .card-empleo-header .empresa {
+            color: #ff7a00;
+            font-weight: bold;
+            font-size: 0.95rem;
+        }
+
+        .card-empleo-body {
+            padding: 20px 24px;
+        }
+
+        .info-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            background: #f5f7fa;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-size: 0.9rem;
+            color: #444;
+        }
+
+        .info-row svg {
+            width: 17px;
+            height: 17px;
+            stroke: #0056b3;
+            stroke-width: 2;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            flex-shrink: 0;
+        }
+
+        .info-row strong { color: #0056b3; }
+
+        .descripcion-label {
+            font-weight: bold;
+            color: #0056b3;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+        }
+
+        .descripcion-text {
+            color: #555;
+            line-height: 1.8;
+            font-size: 0.9rem;
+        }
+
+        /* CARD FORMULARIO */
+        .card-form {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,.08);
+            overflow: hidden;
+        }
+
+        .card-form-header {
+            padding: 20px 28px;
+            border-bottom: 2px solid #f5f7fa;
+        }
+
+        .card-form-header h2 {
+            color: #0056b3;
+            font-size: 1.2rem;
+            margin-bottom: 4px;
+        }
+
+        .card-form-header p {
+            color: #888;
+            font-size: 0.88rem;
+        }
+
+        .card-form-body {
+            padding: 24px 28px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            font-size: 0.85rem;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .form-group label span {
+            color: #ff7a00;
+            margin-left: 2px;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="email"],
+        .form-group input[type="tel"] {
+            padding: 11px 14px;
+            border: 1.5px solid #dde3ec;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            color: #333;
+            background: #fafbfd;
+            transition: border-color .2s, box-shadow .2s;
+            outline: none;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .form-group input:focus {
+            border-color: #0056b3;
+            box-shadow: 0 0 0 3px rgba(0,86,179,.1);
+            background: white;
+        }
+
+        /* CV UPLOAD */
+        .cv-upload {
+            border: 2px dashed #c5d5e8;
+            border-radius: 10px;
+            padding: 24px 16px;
+            text-align: center;
+            background: #f7faff;
+            cursor: pointer;
+            transition: border-color .2s, background .2s;
+            position: relative;
+        }
+
+        .cv-upload:hover {
+            border-color: #0056b3;
+            background: #eef5ff;
+        }
+
+        .cv-upload svg {
+            width: 36px;
+            height: 36px;
+            stroke: #0056b3;
+            stroke-width: 1.5;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            margin-bottom: 10px;
+            opacity: .7;
+        }
+
+        .cv-upload p {
+            font-size: 0.9rem;
+            color: #555;
+            margin-bottom: 4px;
+        }
+
+        .cv-upload small {
+            font-size: 0.78rem;
+            color: #aaa;
+        }
+
+        .cv-upload input[type="file"] {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            cursor: pointer;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* BOTONES */
+        .botones {
+            display: flex;
+            gap: 12px;
+            margin-top: 8px;
+        }
+
+        .btn {
+            flex: 1;
+            display: inline-block;
+            text-decoration: none;
+            padding: 13px 20px;
+            border-radius: 8px;
+            color: white;
+            font-weight: bold;
+            font-size: 0.95rem;
+            text-align: center;
+            transition: background .2s, transform .1s;
+            border: none;
+            cursor: pointer;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .btn:active { transform: scale(0.98); }
+
+        .btn-volver {
+            background: white;
+            color: #0056b3;
+            border: 2px solid #0056b3;
+            flex: 0 0 auto;
+            padding: 13px 22px;
+        }
+
+        .btn-volver:hover { background: #eef5ff; }
+
+        .btn-aplicar {
+            background: #1f8b4c;
+        }
+
+        .btn-aplicar:hover { background: #187a41; }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            background: white;
+            padding: 25px;
+            border-top: 3px solid #ff7a00;
+            color: #555;
+            font-size: 14px;
+            margin-top: 40px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            header { flex-direction: column; gap: 15px; padding: 20px; }
+            main {
+                grid-template-columns: 1fr;
+                margin: 24px auto;
+            }
+            .card-empleo { position: static; }
+            .form-row { grid-template-columns: 1fr; }
+            .botones { flex-direction: column; }
+            .btn-volver { flex: 1; }
+        }
+
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <a href="/" style="text-decoration:none;">
+            <span class="logo-azul">Conectar</span><span class="logo-naranja">HR</span>
+        </a>
+    </div>
+    <nav>
+        <a href="{% url 'sobre_nosotros' %}">Sobre Nosotros</a>
+        <a href="{% url 'contacto' %}">Contacto</a>
+        {% if user.is_authenticated %}
+
+    <span style="color:#0056b3;font-weight:bold;">
+        Hola, {{ user.username }}
+    </span>
+
+    <a href="{% url 'logout' %}" class="btn-login">
+        Cerrar sesión
+    </a>
+
+{% else %}
+
+    <a href="{% url 'login' %}" class="btn-login">
+        Login
+    </a>
+
+{% endif %}
+    </nav>
+</header>
+
+<main>
+
+    <div class="breadcrumb-wrap">
+        <a href="/">Inicio</a>
+        <span>›</span>
+        <span>Aplicar al trabajo</span>
+    </div>
+
+    <!-- INFO DEL EMPLEO -->
+    <div class="card-empleo">
+
+        <div class="card-empleo-header">
+            <h1>{{ empleo.titulo }}</h1>
+            <p class="empresa">{{ empleo.empresa }}</p>
+        </div>
+
+        <div class="card-empleo-body">
+
+            <div class="info-row">
+                <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                <span><strong>Zona:</strong> {{ empleo.zona }}</span>
+            </div>
+
+            <p class="descripcion-label">Descripción del puesto</p>
+            <p class="descripcion-text">{{ empleo.descripcion }}</p>
+
+        </div>
+
+    </div>
+
+    <!-- FORMULARIO -->
+    <div class="card-form">
+
+        <div class="card-form-header">
+            <h2>Completá tu postulación</h2>
+            <p>Todos los campos son obligatorios</p>
+        </div>
+
+        <div class="card-form-body">
+
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="nombre">Nombre <span>*</span></label>
+                        <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="apellido">Apellido <span>*</span></label>
+                        <input type="text" id="apellido" name="apellido" placeholder="Tu apellido" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email <span>*</span></label>
+                    <input type="email" id="email" name="email" placeholder="ejemplo@correo.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="telefono">Teléfono <span>*</span></label>
+                    <input type="tel" id="telefono" name="telefono" placeholder="+54 11 1234-5678" required>
+                </div>
+
+                <div class="form-group">
+                    <label>CV <span>*</span></label>
+                    <div class="cv-upload">
+                        <input type="file" name="cv" accept=".pdf,.doc,.docx" required>
+                        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                        <p>Hacé click para subir tu CV</p>
+                        <small>PDF, DOC o DOCX — máx. 5 MB</small>
+                    </div>
+                </div>
+
+                <div class="botones">
+                    <a href="/" class="btn btn-volver">← Volver</a>
+                    <button type="submit" class="btn btn-aplicar">Confirmar Postulación</button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</main>
+
+<footer>
+    © 2026 ConectarHR - Plataforma de búsqueda laboral
+</footer>
+
+</body>
+</html>
