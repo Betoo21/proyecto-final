@@ -18,16 +18,34 @@ Repositorio del proyecto:
 
 ---
 
+## Despliegue
+
+La aplicación se encuentra desplegada en Render:
+
+[**https://proyecto-final-1-mnra.onrender.com/**](https://proyecto-final-1-mnra.onrender.com/)
+
+---
+
 ## Funcionalidades
 
-- Registro de usuarios.
-- Inicio y cierre de sesión.
-- Edición de perfil.
-- Gestión de empleadores.
-- Publicación de ofertas laborales.
-- Visualización de ofertas disponibles.
-- Postulación a ofertas mediante la carga de un currículum.
-- Panel de administración de Django para gestionar usuarios, empleadores, ofertas y postulaciones.
+* Registro de usuarios.
+* Inicio y cierre de sesión.
+* Edición de perfil.
+* Gestión de empleadores.
+* Publicación de ofertas laborales.
+* Visualización de ofertas disponibles.
+* Postulación a ofertas mediante la carga de un currículum.
+* Panel de administración de Django para gestionar usuarios, empleadores, ofertas y postulaciones.
+
+---
+
+## Tecnologías utilizadas
+
+* Python
+* Django
+* HTML
+* CSS
+* SQLite3
 
 ---
 
@@ -57,7 +75,7 @@ pip install -r requirements.txt
 python manage.py migrate
 ```
 
-5. Crear un superuser (opcional)
+5. Crear un superusuario (opcional)
 
 ```bash
 python manage.py createsuperuser
@@ -91,14 +109,18 @@ http://127.0.0.1:8000/admin/
 
 Actualmente la aplicación permite:
 
-- Registrar usuarios.
-- Iniciar y cerrar sesión.
-- Editar el perfil.
-- Crear un empleador.
-- Publicar ofertas laborales.
-- Visualizar ofertas.
-- Postularse enviando un currículum.
-- Administrar la información desde el panel de Django.
+* Registrar usuarios.
+* Iniciar y cerrar sesión.
+* Editar el perfil.
+* Crear un empleador.
+* Publicar ofertas laborales.
+* Visualizar ofertas.
+* Postularse enviando un currículum.
+* Administrar la información desde el panel de Django.
 
 ---
+
+## Autor
+
+Proyecto desarrollado por **Bautista** como trabajo final del curso de Python con Django de Coderhouse.
 
