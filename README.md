@@ -122,5 +122,5 @@ Actualmente la aplicación permite:
 
 ## Autor
 
-Proyecto desarrollado por **Bautista** como trabajo final del curso de Python con Django de Coderhouse.
+Proyecto desarrollado por **Burgos Tomas** como trabajo final del curso de Python con Django de Coderhouse.
 
