@@ -18,6 +18,14 @@ Repositorio del proyecto:
 
 ---
 
+## Presentación
+
+Presentación del proyecto (Google Slides):
+
+**https://docs.google.com/presentation/d/1NPF9KGwJfZ9i3us-XzXcO8Bf-S2_mbEXdJGWMvcXOl8/edit?usp=sharing**
+
+---
+
 ## Despliegue
 
 La aplicación se encuentra desplegada en Render:
